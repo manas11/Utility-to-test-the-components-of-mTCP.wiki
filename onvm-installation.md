@@ -19,12 +19,23 @@ git submodule update --init
 
 echo export ONVM_HOME=$(pwd) >> ~/.bashrc 
 
-cd dpdk
-	
-echo export RTE_SDK=$(pwd) >> ~/.bashrc 
+cd dpdk 
+
+echo export RTE_SDK=$(pwd) >> ~/.bashrc
 
 cd ..
 
-cd export 
+echo export RTE_TARGET=x86_64-native-linuxapp-gcc  >> ~/.bashrc
+
+echo export ONVM_NUM_HUGEPAGES=1024 >> ~/.bashrc
+
+export ONVM_NIC_PCI=" 00:08.0"
+
+source ~/.bashrc
+
+sudo sh -c "echo 0 > /proc/sys/kernel/randomize_va_space"
+
+./scripts/install.sh
+
 
 ```	
