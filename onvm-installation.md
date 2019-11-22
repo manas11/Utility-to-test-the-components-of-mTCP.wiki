@@ -37,6 +37,9 @@ sudo sh -c "echo 0 > /proc/sys/kernel/randomize_va_space"
 
 ./scripts/install.sh
 
+cd onvm 
+
+make
 ```
 Run openNetVM manager to use 3 cores (1 for displaying statistics, 1 for handling TX queues, 1 for handling manager RX queues), to use 1 NIC port (hexadecimal portmask), 0xF8 for the NF coremask (cores 3, 4, 5, 6, 7), and to use stdout for the statistics console:
 
