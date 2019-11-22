@@ -39,3 +39,18 @@ sudo sh -c "echo 0 > /proc/sys/kernel/randomize_va_space"
 
 
 ```	
+Now enter the mtcp directory and run the following commands
+
+```
+
+./setup_mtcp_onvm_env.sh 
+
+ip addr add 10.1.0.1/24 dev dpdk0
+
+ip link set up dpdk0
+
+./configure --with-dpdk-lib=$RTE_SDK/$RTE_TARGET --with-onvm-lib=`echo $ONVM_HOME`/onvm
+
+make
+
+```
